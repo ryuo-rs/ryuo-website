@@ -1,0 +1,39 @@
+---
+const GITHUB_URL = "https://github.com/saiashwinvasireddy/ryuo";
+const DOCS_URL   = "https://github.com/saiashwinvasireddy/ryuo/tree/main/docs";
+const CRATES_URL = "https://crates.io/crates/ryuo";
+const LICENSE_URL= "https://github.com/saiashwinvasireddy/ryuo/blob/main/LICENSE";
+
+const links = [
+  { label: "GitHub", href: GITHUB_URL },
+  { label: "crates.io", href: CRATES_URL },
+  { label: "Docs", href: DOCS_URL },
+  { label: "MIT License", href: LICENSE_URL },
+];
+---
+<footer class="border-t border-[#1e2130] py-10 px-4">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="text-white font-bold tracking-tight">ryuo</span>
+      <span class="text-slate-600 text-sm">·</span>
+      <span class="text-slate-500 text-sm">Built with Rust 🦀</span>
+    </div>
+
+    <nav class="flex items-center gap-5 text-sm text-slate-500" aria-label="Footer navigation">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <p class="text-xs text-slate-600">
+      &copy; {new Date().getFullYear()} Ryuo Contributors
+    </p>
+  </div>
+</footer>

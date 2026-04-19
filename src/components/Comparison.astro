@@ -1,0 +1,102 @@
+---
+const rows = [
+  {
+    feature: "Agent integration",
+    airflow: { val: "❌", note: "" },
+    prefect: { val: "❌", note: "" },
+    dagster: { val: "❌", note: "" },
+    ryuo:    { val: "✅", note: "MCP + CLI + JSON" },
+  },
+  {
+    feature: "Data-aware triggers",
+    airflow: { val: "❌", note: "" },
+    prefect: { val: "❌", note: "" },
+    dagster: { val: "⚠️", note: "assets only" },
+    ryuo:    { val: "✅", note: "freshness + schema drift" },
+  },
+  {
+    feature: "Single binary",
+    airflow: { val: "❌", note: "5+ services" },
+    prefect: { val: "❌", note: "" },
+    dagster: { val: "❌", note: "" },
+    ryuo:    { val: "✅", note: "15 MB" },
+  },
+  {
+    feature: "Sub-second scheduling",
+    airflow: { val: "❌", note: "" },
+    prefect: { val: "❌", note: "" },
+    dagster: { val: "❌", note: "" },
+    ryuo:    { val: "✅", note: "" },
+  },
+  {
+    feature: "Airflow DAG compat",
+    airflow: { val: "—", note: "" },
+    prefect: { val: "❌", note: "" },
+    dagster: { val: "❌", note: "" },
+    ryuo:    { val: "✅", note: "import existing DAGs" },
+  },
+  {
+    feature: "Enterprise RBAC",
+    airflow: { val: "💰", note: "Paid (Astro Cloud)" },
+    prefect: { val: "💰", note: "Paid (Cloud)" },
+    dagster: { val: "💰", note: "Paid (Cloud)" },
+    ryuo:    { val: "✅", note: "Built-in, free" },
+  },
+  {
+    feature: "Open source",
+    airflow: { val: "✅", note: "Apache" },
+    prefect: { val: "⚠️", note: "Core only" },
+    dagster: { val: "⚠️", note: "Core only" },
+    ryuo:    { val: "✅", note: "MIT" },
+  },
+];
+---
+<section id="compare" class="py-24 px-4 bg-[#0a0a10]">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+        How Ryuo <span class="gradient-text">stacks up</span>
+      </h2>
+      <p class="text-slate-400 text-lg max-w-xl mx-auto">
+        Side-by-side comparison with the leading orchestration frameworks.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-[#1e2130]">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#1e2130]">
+            <th class="text-left text-slate-400 font-medium px-5 py-4 w-40">Feature</th>
+            <th class="text-center text-slate-400 font-medium px-4 py-4">Airflow</th>
+            <th class="text-center text-slate-400 font-medium px-4 py-4">Prefect</th>
+            <th class="text-center text-slate-400 font-medium px-4 py-4">Dagster</th>
+            <th class="text-center text-indigo-300 font-bold px-4 py-4 bg-indigo-500/5">Ryuo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr class:list={["border-b border-[#1e2130]/60", i % 2 === 0 ? "bg-[#0f1117]/50" : ""]}>
+              <td class="text-slate-300 font-medium px-5 py-4">{r.feature}</td>
+              <td class="text-center px-4 py-4 text-slate-400">
+                {r.airflow.val}
+                {r.airflow.note && <span class="block text-xs text-slate-600 mt-0.5">{r.airflow.note}</span>}
+              </td>
+              <td class="text-center px-4 py-4 text-slate-400">
+                {r.prefect.val}
+                {r.prefect.note && <span class="block text-xs text-slate-600 mt-0.5">{r.prefect.note}</span>}
+              </td>
+              <td class="text-center px-4 py-4 text-slate-400">
+                {r.dagster.val}
+                {r.dagster.note && <span class="block text-xs text-slate-600 mt-0.5">{r.dagster.note}</span>}
+              </td>
+              <td class="text-center px-4 py-4 bg-indigo-500/5 font-medium">
+                <span class="text-white">{r.ryuo.val}</span>
+                {r.ryuo.note && <span class="block text-xs text-indigo-400 mt-0.5">{r.ryuo.note}</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

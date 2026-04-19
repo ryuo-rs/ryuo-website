@@ -1,0 +1,93 @@
+---
+const GITHUB_URL = "https://github.com/saiashwinvasireddy/ryuo";
+const DOCS_URL   = "https://github.com/saiashwinvasireddy/ryuo/tree/main/docs";
+const CRATES_URL = "https://crates.io/crates/ryuo";
+const DOCKER_URL = "https://ghcr.io/saiashwinvasireddy/ryuo";
+
+const methods = [
+  {
+    badge: "Cargo",
+    badgeColor: "bg-orange-500/15 text-orange-300",
+    title: "Install via Cargo",
+    subtitle: "Requires Rust 1.78+",
+    code: "cargo install ryuo",
+  },
+  {
+    badge: "Docker",
+    badgeColor: "bg-blue-500/15 text-blue-300",
+    title: "Run with Docker",
+    subtitle: "No local Rust needed",
+    code: "docker run -p 3000:3000 ghcr.io/saiashwinvasireddy/ryuo:latest",
+  },
+  {
+    badge: "Compose",
+    badgeColor: "bg-cyan-500/15 text-cyan-300",
+    title: "Docker Compose",
+    subtitle: "Includes PostgreSQL",
+    code: `curl -O https://raw.githubusercontent.com/saiashwinvasireddy/ryuo/main/docker-compose.yml
+docker compose up -d`,
+  },
+];
+---
+<section id="get-started" class="py-24 px-4 max-w-5xl mx-auto">
+  <div class="text-center mb-16">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+      Up and running in <span class="gradient-text">30 seconds</span>
+    </h2>
+    <p class="text-slate-400 text-lg max-w-xl mx-auto">
+      Choose your preferred install method. The API is on port 3000, the CLI connects automatically.
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-3 gap-5 mb-12">
+    {methods.map((m) => (
+      <div class="bg-[#0f1117] border border-[#1e2130] rounded-2xl p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class={`text-xs font-semibold px-2 py-0.5 rounded ${m.badgeColor}`}>{m.badge}</span>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-0.5">{m.title}</h3>
+          <p class="text-slate-500 text-xs">{m.subtitle}</p>
+        </div>
+        <pre class="code-block p-3 text-xs font-mono text-green-400 overflow-x-auto rounded-lg mt-auto">{m.code}</pre>
+      </div>
+    ))}
+  </div>
+
+  <!-- After install -->
+  <div class="code-block p-5 text-sm font-mono mb-10">
+    <p class="text-slate-500 mb-2"># Once running, explore the CLI:</p>
+    <p class="text-green-400">$ ryuo dag list</p>
+    <p class="text-slate-400">$ ryuo run &lt;dag-id&gt;</p>
+    <p class="text-slate-400">$ ryuo logs &lt;run-id&gt; --follow</p>
+    <p class="text-slate-400">$ ryuo dataset status --id &lt;dataset&gt;</p>
+  </div>
+
+  <!-- Links -->
+  <div class="flex flex-wrap justify-center gap-4">
+    <a
+      href={GITHUB_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors"
+    >
+      View on GitHub →
+    </a>
+    <a
+      href={DOCS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 hover:border-white/30 text-white font-semibold transition-colors"
+    >
+      Read the Docs
+    </a>
+    <a
+      href={CRATES_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 hover:border-white/30 text-slate-300 font-semibold transition-colors"
+    >
+      crates.io
+    </a>
+  </div>
+</section>

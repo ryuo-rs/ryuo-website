@@ -1,0 +1,37 @@
+---
+const capabilities = [
+  { icon: "🔑", title: "SSO / Identity", desc: "OIDC, SAML 2.0, and LDAP out of the box. Plug in your existing IdP in minutes." },
+  { icon: "🛡️", title: "RBAC", desc: "Role-based access with team isolation. Fine-grained permissions on DAGs, datasets, and secrets." },
+  { icon: "📋", title: "Audit Logging", desc: "Immutable tamper-evident audit trail for every trigger, config change, and user action." },
+  { icon: "✅", title: "Approval Workflows", desc: "Require human approval gates before a pipeline proceeds. Blocks on Slack, email, or MCP callback." },
+  { icon: "🔗", title: "Data Lineage", desc: "OpenLineage-compatible event emission. Track dataset-to-pipeline dependencies end-to-end." },
+  { icon: "🏦", title: "Secrets Vault", desc: "AES-256-GCM encrypted vault with Argon2id key derivation. No plaintext secrets in config files." },
+  { icon: "🌐", title: "Disaster Recovery", desc: "Automatic leader election, WAL-based state replication, and multi-region failover support." },
+  { icon: "🚨", title: "Incident Management", desc: "Built-in SLA breach alerts, on-call routing, and PagerDuty / Opsgenie integrations." },
+];
+---
+<section id="enterprise" class="py-24 px-4 bg-[#0a0a10]">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium mb-6">
+        Enterprise-Ready
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+        Security &amp; compliance <span class="gradient-text">built in</span>
+      </h2>
+      <p class="text-slate-400 text-lg max-w-xl mx-auto">
+        Everything your InfoSec team will ask for — included in the open-source binary, not locked behind a cloud plan.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {capabilities.map((c) => (
+        <div class="bg-[#0f1117] border border-[#1e2130] rounded-2xl p-5 hover:border-violet-500/30 transition-colors">
+          <div class="text-2xl mb-3">{c.icon}</div>
+          <h3 class="text-white font-semibold text-sm mb-1.5">{c.title}</h3>
+          <p class="text-slate-500 text-xs leading-relaxed">{c.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

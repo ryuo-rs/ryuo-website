@@ -1,0 +1,13 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Editor
+.DS_Store
+.vscode/

@@ -1,0 +1,39 @@
+---
+const problems = [
+  {
+    icon: "🤖",
+    heading: "Your orchestrator was built for humans clicking buttons.",
+    body: "AI agents need a CLI, JSON output, and scoped tokens — not a web UI and manual approvals.",
+  },
+  {
+    icon: "⏰",
+    heading: "Cron-based scheduling doesn't know if your data is fresh.",
+    body: "Running a pipeline at 02:00 when the upstream table isn't ready wastes compute and produces stale results.",
+  },
+  {
+    icon: "🏗️",
+    heading: "Five services just to run a pipeline?",
+    body: "Airflow needs a webserver, scheduler, workers, Redis broker, and Flower monitor. Ryuo ships as one 15 MB binary.",
+  },
+];
+---
+<section id="problem" class="py-24 px-4 max-w-5xl mx-auto">
+  <div class="text-center mb-16">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+      Legacy schedulers are <span class="gradient-text">holding you back</span>
+    </h2>
+    <p class="text-slate-400 text-lg max-w-xl mx-auto">
+      Modern data stacks are agentic, event-driven, and polyglot. Your orchestrator should be too.
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-3 gap-6">
+    {problems.map((p) => (
+      <div class="bg-[#0f1117] border border-[#1e2130] rounded-2xl p-6 hover:border-indigo-500/40 transition-colors">
+        <div class="text-3xl mb-4">{p.icon}</div>
+        <h3 class="text-white font-semibold text-base mb-2 leading-snug">{p.heading}</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">{p.body}</p>
+      </div>
+    ))}
+  </div>
+</section>
