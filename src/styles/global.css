@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ryuo-bg: #07070d;
-  --color-ryuo-surface: #0f1117;
-  --color-ryuo-border: #1e2130;
+  --color-ryuo-bg: #0a0a12;
+  --color-ryuo-surface: #12121e;
+  --color-ryuo-border: #1e2035;
   --color-ryuo-accent: #6366f1;
   --color-ryuo-accent-glow: #818cf8;
   --color-ryuo-green: #22c55e;

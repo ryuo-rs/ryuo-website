@@ -41,7 +41,7 @@ docker compose up -d`,
 
   <div class="grid sm:grid-cols-3 gap-5 mb-12">
     {methods.map((m) => (
-      <div class="bg-[#0f1117] border border-[#1e2130] rounded-2xl p-5 flex flex-col gap-3">
+      <div class="bg-[#12121e] border border-[#1e2035] rounded-2xl p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <span class={`text-xs font-semibold px-2 py-0.5 rounded ${m.badgeColor}`}>{m.badge}</span>
         </div>
@@ -56,7 +56,7 @@ docker compose up -d`,
 
   <!-- After install -->
   <div class="code-block p-5 text-sm font-mono mb-10">
-    <p class="text-slate-500 mb-2"># Once running, explore the CLI:</p>
+    <p class="text-slate-400 mb-2"># Once running, explore the CLI:</p>
     <p class="text-green-400">$ ryuo dag list</p>
     <p class="text-slate-400">$ ryuo run &lt;dag-id&gt;</p>
     <p class="text-slate-400">$ ryuo logs &lt;run-id&gt; --follow</p>

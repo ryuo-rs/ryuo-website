@@ -51,7 +51,7 @@ const rows = [
   },
 ];
 ---
-<section id="compare" class="py-24 px-4 bg-[#0a0a10]">
+<section id="compare" class="py-24 px-4 bg-[#08080f]">
   <div class="max-w-5xl mx-auto">
     <div class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
@@ -62,10 +62,10 @@ const rows = [
       </p>
     </div>
 
-    <div class="overflow-x-auto rounded-2xl border border-[#1e2130]">
+    <div class="overflow-x-auto rounded-2xl border border-[#1e2035]">
       <table class="w-full text-sm">
         <thead>
-          <tr class="border-b border-[#1e2130]">
+          <tr class="border-b border-[#1e2035]">
             <th class="text-left text-slate-400 font-medium px-5 py-4 w-40">Feature</th>
             <th class="text-center text-slate-400 font-medium px-4 py-4">Airflow</th>
             <th class="text-center text-slate-400 font-medium px-4 py-4">Prefect</th>
@@ -75,7 +75,7 @@ const rows = [
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr class:list={["border-b border-[#1e2130]/60", i % 2 === 0 ? "bg-[#0f1117]/50" : ""]}>
+            <tr class:list={["border-b border-[#1e2035]/60", i % 2 === 0 ? "bg-[#12121e]/50" : ""]}>
               <td class="text-slate-300 font-medium px-5 py-4">{r.feature}</td>
               <td class="text-center px-4 py-4 text-slate-400">
                 {r.airflow.val}
